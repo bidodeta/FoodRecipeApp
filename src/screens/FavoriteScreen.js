@@ -21,9 +21,7 @@ export default function FavoriteScreen() {
   const favoriteRecipes = useSelector((state) => state.favorites);
   const favoriteRecipesList = favoriteRecipes?.favoriterecipes || [];
   console.log(favoriteRecipes.favoriterecipes);
-  console.log('favoriteRecipesList',favoriteRecipesList);
-  
-  
+  console.log("favoriteRecipesList", favoriteRecipesList);
 
   if (favoriteRecipesList.length === 0) {
     return (
@@ -58,7 +56,7 @@ export default function FavoriteScreen() {
           My Favorite Recipes
         </Text>
       </View>
-    
+
       <TouchableOpacity
         onPress={() => navigation.goBack()}
         style={{
@@ -66,6 +64,7 @@ export default function FavoriteScreen() {
           padding: 10,
           borderRadius: 5,
           marginTop: 10,
+          marginBottom: 10,
           width: 100,
           alignItems: "center",
           marginLeft: 20,
@@ -73,7 +72,29 @@ export default function FavoriteScreen() {
       >
         <Text style={{ color: "#fff" }}>Go back</Text>
       </TouchableOpacity>
-    
+      <View testID="articlesDisplay" style={{ flex: 1 }}>
+        <FlatList
+          data={favoriteRecipesList}
+          contentContainerStyle={styles.listContentContainer}
+          keyExtractor={(item) => item.idFood} // Update the key according to your recipe data
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              style={styles.cardContainer} // Đưa thẳng style card vào đây
+              onPress={() => navigation.navigate("RecipeDetail", { ...item })}
+            >
+              <Image
+                source={{ uri: item.recipeImage }}
+                style={styles.recipeImage}
+              />
+              <Text style={styles.recipeTitle}>
+                {item.recipeName.length > 20
+                  ? item.recipeName.slice(0, 20) + "..."
+                  : item.recipeName}
+              </Text>
+            </TouchableOpacity>
+          )}
+        />
+      </View>
     </>
   );
 }
@@ -104,6 +125,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "flex-start",
   },
   recipeImage: {
     width: wp(20),
@@ -114,6 +136,10 @@ const styles = StyleSheet.create({
   recipeTitle: {
     fontSize: hp(2),
     fontWeight: "bold",
-    color: "#4B5563", // text-neutral-700
+    color: "#486da0", // text-neutral-700
+  },
+  recipeDescription: {
+    fontSize: hp(1.8),
+    color: "#6B7280", // text-neutral-600
   },
 });

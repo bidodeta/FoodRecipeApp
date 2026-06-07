@@ -1,6 +1,7 @@
 import AppNavigation from "./src/navigation";
-import { Provider } from 'react-redux';
+import { Provider } from "react-redux";
 import store from "./src/redux/store";
+import "@expo/metro-runtime";
 
 export default function App() {
   return (
